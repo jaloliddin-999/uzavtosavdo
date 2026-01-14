@@ -1,0 +1,172 @@
+/* UzAvtoSavdo styles (copied and adapted) */
+:root{
+  --bg:#f6f7fb;
+  --card:#ffffff;
+  --muted:#6b7280;
+  --accent:#0ea5a4;
+  --accent-dark:#0b8a88;
+  --radius:10px;
+  --gap:18px;
+  --max-width:1100px;
+  font-size:16px;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:Segoe UI, Roboto, Arial, sans-serif;
+  background:var(--bg);
+  color:#0917d3;
+}
+/* container */
+.container{
+  max-width:var(--max-width);
+  margin:0 auto;
+  padding:20px;
+}
+.site-header{background:linear-gradient(90deg,#ffffffcc, #f0f9f9);border-bottom:1px solid #e6eef0}
+.site-header .container{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.site-header h1{margin:14px 0 0;font-size:1.6rem}
+.lead{margin:0;color:var(--muted)}
+.controls{display:flex;gap:12px;align-items:center;margin:18px 0}
+.search{flex:1;padding:10px 12px;border-radius:8px;border:1px solid #d1d5db}
+.filter{padding:10px;border-radius:8px;border:1px solid #d1d5db}
+/* grid */
+.grid{
+  /* Responsive columns and centered layout */
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 320px));
+  gap: var(--gap);
+  justify-content: center; /* center the whole grid in its container */
+}
+
+.card{
+  background: var(--card);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(16,24,40,0.06);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  max-width: 320px; /* keeps cards a pleasant width while centered */
+}
+.card img{width:100%;height:170px;object-fit:cover;display:block}
+.card-body{padding:14px;display:flex;flex-direction:column;gap:8px}
+.title{margin:0;font-size:1.05rem}
+.meta{margin:0;color:var(--muted);font-size:0.9rem}
+.card-footer{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+.price{background:linear-gradient(90deg,#fffbeb,#fff7ed);padding:6px 10px;border-radius:8px;color:#b45309;font-weight:700}
+.buttons{display:flex;gap:8px}
+.btn{padding:8px 12px;border-radius:8px;border:1px solid transparent;cursor:pointer;font-weight:600}
+.btn-primary{background:var(--accent);color:white;border-color:var(--accent);}
+.btn-primary:hover{background:var(--accent-dark)}
+.btn-outline{background:transparent;border-color:#cbd5e1;color:#111827}
+.btn-outline:hover{background:#f8fafc}
+.site-footer{padding:18px 0;text-align:center;color:var(--muted);margin-top:28px}
+
+/* Order form styles */
+.order-form-section{
+  background:var(--card);
+  padding:28px;
+  border-radius:var(--radius);
+  box-shadow:0 6px 18px rgba(16,24,40,0.06);
+  max-width:550px;
+  margin:28px auto;
+}
+.order-form-section h2{
+  margin-top:0;
+  margin-bottom:20px;
+  color:#111827;
+  font-size:1.4rem;
+  text-align:center;
+}
+.order-form{
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+}
+.form-group{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+.form-group label{
+  font-weight:600;
+  color:#111827;
+  font-size:0.95rem;
+}
+.form-group input,
+.form-group textarea{
+  padding:12px 14px;
+  border:1px solid #d1d5db;
+  border-radius:8px;
+  font-family:inherit;
+  font-size:0.95rem;
+  transition:all 0.2s ease;
+}
+.form-group input:hover,
+.form-group textarea:hover{
+  border-color:#9ca3af;
+}
+.form-group input:focus,
+.form-group textarea:focus{
+  outline:none;
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px rgba(14,165,164,0.1);
+}
+.form-group textarea{
+  resize:vertical;
+  min-height:100px;
+}
+.btn-large{
+  width:100%;
+  padding:14px 16px;
+  font-size:1rem;
+  margin-top:8px;
+  border:none;
+  border-radius:8px;
+  font-weight:600;
+  cursor:pointer;
+  transition:all 0.2s ease;
+}
+.btn-large:hover{
+  transform:translateY(-2px);
+  box-shadow:0 4px 12px rgba(14,165,164,0.3);
+}
+.order-form .btn-outline.btn-large{
+  background:transparent;
+  border:2px solid #cbd5e1;
+  color:#111827;
+  margin-top:12px;
+}
+.order-form .btn-outline.btn-large:hover{
+  background:#f8fafc;
+  border-color:#9ca3af;
+}
+.create.account{
+  display:block;
+  text-align:center;
+  margin-top:12px;
+  color:var(--accent);
+  font-weight:600;
+  text-decoration:none;
+}
+.btn.btn-outline.btn-large{
+  color: #009bf5;
+  text-align: center;
+  margin-top:12px;
+  border:none;
+  background-color:var(--bg);
+}
+
+/* responsive */
+@media (max-width:1000px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .card img{height:160px}
+}
+@media (max-width:640px){
+  .controls{flex-direction:column;align-items:stretch}
+  .grid{grid-template-columns:1fr}
+  .card img{height:200px}
+}
